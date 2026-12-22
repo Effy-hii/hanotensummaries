@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15375f">
+  <meta name="description" content="תקצירי המסכתות של הנותן בים דרך: מפת כל מסכת בעמוד אחד, לצפייה, להורדה ולהפצה.">
+  <title>תקצירי המסכתות · הנותן בים דרך</title>
+  <style>
+    @font-face{font-family:Rubik;src:url('fonts/rubik-hebrew.woff2') format('woff2');font-weight:300 900;font-display:swap}
+    :root{--navy:#15375f;--ink:#1d2b3a;--muted:#5d6b7a;--mist:#eef3f7;--line:#dbe3eb;--paper:#fff;--peach:#e7b58e;--accent:#a94f35}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--mist);color:var(--ink);font-family:Rubik,Arial,sans-serif;line-height:1.5}
+    a{color:inherit}
+    .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+    .top{background:var(--navy);color:#fff;padding:44px 0 52px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px}
+    .brand svg{width:40px;height:40px}
+    .brand small{display:block;font-weight:400;font-size:12px;color:#c9d6e4}
+    .top h1{margin:34px 0 10px;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:900;letter-spacing:-.01em}
+    .top p{margin:0;max-width:640px;color:#dce7f2;font-size:18px}
+
+    main{padding:40px 0 64px}
+    .seder{margin-bottom:40px}
+    .seder-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px;padding:0 4px}
+    .seder-head h2{margin:0;font-size:24px;color:var(--navy)}
+    .seder-head span{color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+
+    .card{display:flex;flex-direction:column;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,45,.10)}
+    .thumb{position:relative;display:block;aspect-ratio:297/210;padding:0;border:0;background:#f6f8fb;cursor:zoom-in;overflow:hidden}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .thumb:hover img,.thumb:focus-visible img{transform:scale(1.03)}
+    .thumb:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+    .card-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1}
+    .card h3{margin:0;font-size:21px;color:var(--navy);line-height:1.2}
+    .card h3 strong{display:block;font-size:15px;font-weight:700;color:var(--accent);margin-top:4px}
+    .meta{color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:10px;margin-top:auto;padding-top:12px}
+    .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+    .btn.primary{background:var(--navy);color:#fff}
+    .btn:hover{background:#edf3f8}.btn.primary:hover{background:#244f7c}
+    .btn:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+
+    .card.soon{background:transparent;box-shadow:none;border:2px dashed #b9c7d5}
+    .card.soon{align-self:start}
+    .card.soon .thumb{aspect-ratio:auto;align-self:flex-start;margin:18px 20px 0;padding:6px 14px;border-radius:999px;cursor:default;background:#dfe7ef;color:#3f4b58;font-size:13px;font-weight:700}
+    .card.soon h3{color:var(--muted)}
+
+    footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+    footer strong{color:var(--accent)}
+
+    dialog{width:min(1400px,96vw);max-height:94vh;padding:0;border:0;border-radius:18px;background:#0f2238;color:#fff}
+    dialog::backdrop{background:#0b1726d9}
+    .viewer{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:94vh}
+    .viewer-bar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+    .viewer-bar h4{margin:0 0 0 auto;font-size:17px}
+    .viewer-bar .btn{flex:none;border-color:#fff;background:transparent;color:#fff;min-height:40px}
+    .viewer-bar .btn:hover{background:#ffffff1f}
+    .viewer-img{overflow:auto;padding:0 16px 16px}
+    .viewer-img img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+
+    @media (max-width:560px){.top{padding:32px 0 40px}.top p{font-size:16px}.grid{grid-template-columns:1fr}.viewer-bar h4{font-size:15px}}
+    @media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M16.5 38c1.8-7.6 4.3-15.6 6.5-24 2.2 8.4 4.7 16.4 6.5 24z" fill="#15375f"/><circle cx="23" cy="11" r="3.2" fill="#e7b58e"/></svg>
+        <span>הנותן בים דרך<small>לימוד התלמוד סוגיה אחר סוגיה</small></span>
+      </div>
+      <h1>תקצירי המסכתות</h1>
+      <p>כל מסכת בעמוד אחד: הפרקים, הנושאים שמאגדים אותם, המקורות בתורה, האגדה והרמב״ם. לצפייה, להדפסה ולהפצה.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="seder" aria-labelledby="s-nezikin">
+      <div class="seder-head"><h2 id="s-nezikin">סדר נזיקין</h2><span>מסכת אחת · עוד בהכנה</span></div>
+      <div class="grid">
+        <article class="card" data-title="מסכת שבועות: בין אדם לדיבורו" data-img="images/סיכום שבועות.jpeg">
+          <button class="thumb" type="button" aria-label="הגדלת תקציר מסכת שבועות"><img src="images/סיכום שבועות.jpeg" alt="תקציר מסכת שבועות בעמוד אחד" loading="lazy"></button>
+          <div class="card-body">
+            <h3>מסכת שבועות<strong>בין אדם לדיבורו</strong></h3>
+            <span class="meta">8 פרקים · שלושה נושאים</span>
+            <div class="actions"><button class="btn primary" type="button" data-view>צפייה</button><a class="btn" href="images/סיכום שבועות.jpeg" download>הורדה</a></div>
+          </div>
+        </article>
+        <article class="card soon" aria-label="מסכת סנהדרין, בהכנה">
+          <div class="thumb">בהכנה</div>
+          <div class="card-body"><h3>מסכת סנהדרין</h3><span class="meta">11 פרקים</span></div>
+        </article>
+        <article class="card soon" aria-label="מסכת הוריות, בהכנה">
+          <div class="thumb">בהכנה</div>
+          <div class="card-body"><h3>מסכת הוריות</h3><span class="meta">3 פרקים</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="seder" aria-labelledby="s-kodashim">
+      <div class="seder-head"><h2 id="s-kodashim">סדר קדשים</h2><span>ארבע מסכתות</span></div>
+      <div class="grid">
+        <article class="card" data-title="מסכת חולין: מן הבהמה אל האכילה" data-img="images/סיכום חולין.jpeg">
+          <button class="thumb" type="button" aria-label="הגדלת תקציר מסכת חולין"><img src="images/סיכום חולין.jpeg" alt="תקציר מסכת חולין בעמוד אחד" loading="lazy"></button>
+          <div class="card-body">
+            <h3>מסכת חולין<strong>מן הבהמה אל האכילה</strong></h3>
+            <span class="meta">12 פרקים</span>
+            <div class="actions"><button class="btn primary" type="button" data-view>צפייה</button><a class="btn" href="images/סיכום חולין.jpeg" download>הורדה</a></div>
+          </div>
+        </article>
+        <article class="card" data-title="מסכת בכורות: מן הראשון אל העשירי" data-img="images/סיכום בכורות.jpeg">
+          <button class="thumb" type="button" aria-label="הגדלת תקציר מסכת בכורות"><img src="images/סיכום בכורות.jpeg" alt="תקציר מסכת בכורות בעמוד אחד" loading="lazy"></button>
+          <div class="card-body">
+            <h3>מסכת בכורות<strong>מן הראשון אל העשירי</strong></h3>
+            <span class="meta">9 פרקים</span>
+            <div class="actions"><button class="btn primary" type="button" data-view>צפייה</button><a class="btn" href="images/סיכום בכורות.jpeg" download>הורדה</a></div>
+          </div>
+        </article>
+        <article class="card" data-title="מסכת ערכין: מן האדם אל האדמה" data-img="images/סיכום ערכין.jpeg">
+          <button class="thumb" type="button" aria-label="הגדלת תקציר מסכת ערכין"><img src="images/סיכום ערכין.jpeg" alt="תקציר מסכת ערכין בעמוד אחד" loading="lazy"></button>
+          <div class="card-body">
+            <h3>מסכת ערכין<strong>מן האדם אל האדמה</strong></h3>
+            <span class="meta">9 פרקים · שני נושאים</span>
+            <div class="actions"><button class="btn primary" type="button" data-view>צפייה</button><a class="btn" href="images/סיכום ערכין.jpeg" download>הורדה</a></div>
+          </div>
+        </article>
+        <article class="card" data-title="מסכת תמורה: הוא ותמורתו" data-img="images/סיכום תמורה.jpeg">
+          <button class="thumb" type="button" aria-label="הגדלת תקציר מסכת תמורה"><img src="images/סיכום תמורה.jpeg" alt="תקציר מסכת תמורה בעמוד אחד" loading="lazy"></button>
+          <div class="card-body">
+            <h3>מסכת תמורה<strong>הוא ותמורתו</strong></h3>
+            <span class="meta">7 פרקים · חמישה נושאים</span>
+            <div class="actions"><button class="btn primary" type="button" data-view>צפייה</button><a class="btn" href="images/סיכום תמורה.jpeg" download>הורדה</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">יוצר הסיכומים - הרב אפרים שרם <bdi>0536228498</bdi> · <strong>מותר להעביר ולהפיץ</strong></div>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer">
+      <div class="viewer-bar">
+        <h4 id="viewer-title"></h4>
+        <a class="btn" id="viewer-download" download>הורדה</a>
+        <button class="btn" type="button" id="viewer-close">סגירה</button>
+      </div>
+      <div class="viewer-img" id="viewer-img"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const dlg=document.getElementById('viewer');
+    function openCard(card){
+      document.getElementById('viewer-title').textContent=card.dataset.title;
+      const img=new Image();img.src=card.dataset.img;img.alt=card.dataset.title;
+      document.getElementById('viewer-img').replaceChildren(img);
+      document.getElementById('viewer-download').href=card.dataset.img;
+      dlg.showModal();
+    }
+    document.querySelectorAll('.card[data-img]').forEach(card=>{
+      card.querySelector('.thumb').addEventListener('click',()=>openCard(card));
+      card.querySelector('[data-view]').addEventListener('click',()=>openCard(card));
+    });
+    document.getElementById('viewer-close').addEventListener('click',()=>dlg.close());
+    dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+  </script>
+</body>
+</html>
