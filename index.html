@@ -62,14 +62,14 @@
     footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
     footer strong{color:var(--accent)}
 
-    dialog{width:min(1400px,96vw);max-height:94vh;padding:0;border:0;border-radius:18px;background:#0f2238;color:#fff}
+    dialog{width:min(1400px,96vw);max-height:94vh;padding:12px 16px 16px;border:0;border-radius:18px;background:#0f2238;color:#fff}
     dialog::backdrop{background:#0b1726d9}
-    .viewer{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:94vh}
-    .viewer-bar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+    .viewer{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:calc(94vh - 28px)}
+    .viewer-bar{display:flex;align-items:center;gap:10px;padding:0 0 12px}
     .viewer-bar h4{margin:0 0 0 auto;font-size:17px}
     .viewer-bar .btn{flex:none;border-color:#fff;background:transparent;color:#fff;min-height:40px}
     .viewer-bar .btn:hover{background:#ffffff1f}
-    .viewer-img{overflow:auto;padding:0 16px 16px}
+    .viewer-img{overflow:auto;padding:0}
     .viewer-img img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
 
     @media (max-width:560px){.top{padding:32px 0 40px}.top p{font-size:16px}.grid{grid-template-columns:1fr}.viewer-bar h4{font-size:15px}}
